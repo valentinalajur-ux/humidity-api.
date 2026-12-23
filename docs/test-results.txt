@@ -1,0 +1,77 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.15.1, pytest-9.2.0, pluggy-1.7.0 -- C:\projects\QAE\humidity-api\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\projects\QAE\humidity-api
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 60 items
+
+tests/test_api.py::test_valid_measurement_is_accepted_and_can_be_fetched PASSED [  1%]
+tests/test_api.py::test_values_inside_range_including_limits_are_accepted[0] PASSED [  3%]
+tests/test_api.py::test_values_inside_range_including_limits_are_accepted[100] PASSED [  5%]
+tests/test_api.py::test_values_inside_range_including_limits_are_accepted[0.0] PASSED [  6%]
+tests/test_api.py::test_values_inside_range_including_limits_are_accepted[100.0] PASSED [  8%]
+tests/test_api.py::test_values_inside_range_including_limits_are_accepted[55] PASSED [ 10%]
+tests/test_api.py::test_latest_accepted_measurement_is_returned PASSED   [ 11%]
+tests/test_api.py::test_get_without_measurement_returns_404_with_message PASSED [ 13%]
+tests/test_api.py::test_missing_required_field_is_rejected[deviceId] PASSED [ 15%]
+tests/test_api.py::test_missing_required_field_is_rejected[type] PASSED  [ 16%]
+tests/test_api.py::test_missing_required_field_is_rejected[location] PASSED [ 18%]
+tests/test_api.py::test_missing_required_field_is_rejected[value] PASSED [ 20%]
+tests/test_api.py::test_missing_required_field_is_rejected[unit] PASSED  [ 21%]
+tests/test_api.py::test_missing_required_field_is_rejected[timestamp] PASSED [ 23%]
+tests/test_api.py::test_empty_or_blank_device_id_is_rejected[] PASSED    [ 25%]
+tests/test_api.py::test_empty_or_blank_device_id_is_rejected[   ] PASSED [ 26%]
+tests/test_api.py::test_empty_or_blank_device_id_is_rejected[\t] PASSED  [ 28%]
+tests/test_api.py::test_invalid_value_is_rejected[-0.1] PASSED           [ 30%]
+tests/test_api.py::test_invalid_value_is_rejected[-1] PASSED             [ 31%]
+tests/test_api.py::test_invalid_value_is_rejected[100.1] PASSED          [ 33%]
+tests/test_api.py::test_invalid_value_is_rejected[150] PASSED            [ 35%]
+tests/test_api.py::test_invalid_value_is_rejected[abc] PASSED            [ 36%]
+tests/test_api.py::test_invalid_value_is_rejected[45] PASSED             [ 38%]
+tests/test_api.py::test_invalid_value_is_rejected[None] PASSED           [ 40%]
+tests/test_api.py::test_invalid_value_is_rejected[True] PASSED           [ 41%]
+tests/test_api.py::test_invalid_value_is_rejected[value8] PASSED         [ 43%]
+tests/test_api.py::test_invalid_value_is_rejected[value9] PASSED         [ 45%]
+tests/test_api.py::test_nan_value_is_rejected PASSED                     [ 46%]
+tests/test_api.py::test_wrong_unit_is_rejected[C] PASSED                 [ 48%]
+tests/test_api.py::test_wrong_unit_is_rejected[\xb0C] PASSED             [ 50%]
+tests/test_api.py::test_wrong_unit_is_rejected[hPa] PASSED               [ 51%]
+tests/test_api.py::test_wrong_unit_is_rejected[] PASSED                  [ 53%]
+tests/test_api.py::test_wrong_unit_is_rejected[percent] PASSED           [ 55%]
+tests/test_api.py::test_wrong_unit_is_rejected[ % ] PASSED               [ 56%]
+tests/test_api.py::test_invalid_timestamp_or_missing_time_zone_is_rejected[not a date] PASSED [ 58%]
+tests/test_api.py::test_invalid_timestamp_or_missing_time_zone_is_rejected[] PASSED [ 60%]
+tests/test_api.py::test_invalid_timestamp_or_missing_time_zone_is_rejected[2026-13-45 99:99 +01:00] PASSED [ 61%]
+tests/test_api.py::test_invalid_timestamp_or_missing_time_zone_is_rejected[2026-12-04 08:15] PASSED [ 63%]
+tests/test_api.py::test_invalid_timestamp_or_missing_time_zone_is_rejected[2026-12-04T08:15:00] PASSED [ 65%]
+tests/test_api.py::test_invalid_timestamp_or_missing_time_zone_is_rejected[2026-12-04] PASSED [ 66%]
+tests/test_api.py::test_invalid_timestamp_or_missing_time_zone_is_rejected[12345] PASSED [ 68%]
+tests/test_api.py::test_invalid_timestamp_or_missing_time_zone_is_rejected[None] PASSED [ 70%]
+tests/test_api.py::test_timestamp_formats_with_time_zone_are_accepted[2026-12-04 08:15 +01:00-2026-12-04T08:15:00+01:00] PASSED [ 71%]
+tests/test_api.py::test_timestamp_formats_with_time_zone_are_accepted[2026-12-04T08:15:00+01:00-2026-12-04T08:15:00+01:00] PASSED [ 73%]
+tests/test_api.py::test_timestamp_formats_with_time_zone_are_accepted[2026-12-04T07:15:00Z-2026-12-04T07:15:00Z] PASSED [ 75%]
+tests/test_api.py::test_invalid_measurement_does_not_replace_latest PASSED [ 76%]
+tests/test_api.py::test_error_response_explains_what_is_wrong PASSED     [ 78%]
+tests/test_api.py::test_broken_json_is_rejected_with_400 PASSED          [ 80%]
+tests/test_api.py::test_each_test_starts_with_empty_state PASSED         [ 81%]
+tests/test_service.py::test_get_latest_is_none_when_nothing_saved PASSED [ 83%]
+tests/test_service.py::test_get_latest_returns_last_saved PASSED         [ 85%]
+tests/test_service.py::test_services_with_separate_repositories_do_not_share_state PASSED [ 86%]
+tests/test_timestamps.py::test_space_separated_format_with_offset PASSED [ 88%]
+tests/test_timestamps.py::test_iso_format_with_z PASSED                  [ 90%]
+tests/test_timestamps.py::test_offset_without_colon PASSED               [ 91%]
+tests/test_timestamps.py::test_invalid_or_missing_time_zone_raises[] PASSED [ 93%]
+tests/test_timestamps.py::test_invalid_or_missing_time_zone_raises[hello] PASSED [ 95%]
+tests/test_timestamps.py::test_invalid_or_missing_time_zone_raises[2026-12-04 08:15] PASSED [ 96%]
+tests/test_timestamps.py::test_invalid_or_missing_time_zone_raises[2026-12-04T08:15:00] PASSED [ 98%]
+tests/test_timestamps.py::test_invalid_or_missing_time_zone_raises[2026-13-01 08:15 +01:00] PASSED [100%]
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\projects\QAE\humidity-api\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 60 passed, 1 warning in 0.97s ========================

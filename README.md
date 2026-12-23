@@ -63,7 +63,7 @@ pytest -v
 
 Varje test får en ny, tom repository via fixturen `client` i `tests/conftest.py`, så tester kan köras upprepade gånger och i valfri ordning.
 
-Senaste körning: **60 passed**. En varning (`StarletteDeprecationWarning` om `httpx`) kommer från testbiblioteket och påverkar inte koden.
+Senaste körning: **60 passed**. En varning (`StarletteDeprecationWarning` om `httpx`) kommer från testbiblioteket och påverkar inte koden. Fullständig utskrift finns i docs/test-results.txt
 
 ## Krav, test och resultat
 
