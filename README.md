@@ -106,7 +106,7 @@ Flöde för en mätning: POST → Pydantic validerar (annars 400) → service �
 
 ## Användning av AI
 
-Med hjälp av AI byggde jag alla filler och koder, ibland inträffades fel på strukturen och rättades, var noggrant och fick detaljera att det stämmer alla koder enligt uppgift.Kösreds tester manuellt. 
+Med hjälp av AI byggde jag alla filler och koder, ibland inträffades fel på strukturen och rättades, var noggrant och fick detaljera att det stämmer alla koder enligt uppgift. Tester utfördess manuellt. 
 
 ## Kända begränsningar
 
